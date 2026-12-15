@@ -18,102 +18,47 @@ No build tools or package managers. Preview locally by opening `index.html` in a
 
 ## Architecture
 
-### Single-page landing (root)
+Plain HTML/CSS/JS, no libraries. Every page shares the same nav (brand, section links, NL/EN button, theme button, "Plan een kennismaking"), the same footer and the same two assets.
 
-- **[index.html](index.html)** — Single-page site. Section order: hero → about → services (bg-alt) → results → how-i-work → experience (bg-alt, headed "Bewezen track record") → skills (headed "Tools waarmee we bouwen") → contact (bg-alt) → footer. Section element classes (`.experience`, `.skills`) and IDs are unchanged from the personal-brand version — only the visible headings shifted to business-facing language during the rebrand. A commented-out `<section class="case-studies bg-alt" id="case-studies">` scaffold sits between Results and How-I-Work, ready to switch on when the first case (HubSpot + Business Central → Excel) ships.
-- **[assets/style.css](assets/style.css)** — All styling; CSS custom properties for theming (`--bg`, `--text`, `--accent`, etc.); dark navy default (`#0d1520`), light mode (`#f7f8fa`) via `[data-theme="light"]`; blue accent `#4f8ef7`
-- **[assets/script.js](assets/script.js)** — Language toggle (NL/EN), theme toggle (light/dark, persisted to localStorage), scroll-reveal IntersectionObserver, bar chart animation observer, and contact form (Formspree via fetch)
-- **[assets/photo.jpg](assets/photo.jpg)** — Profile photo
-
-### Experience detail pages (`/experience`)
-
-Four standalone detail pages, one per employer. Same dark theme as the landing but separate HTML files.
-
-- **[experience/pinkroccade.html](experience/pinkroccade.html)** — PinkRoccade / iSuite · 02/2024–present
-- **[experience/baxter.html](experience/baxter.html)** — Baxter / FDS-II · 05/2023–02/2024
-- **[experience/koma.html](experience/koma.html)** — Koma / KControl · 09/2022–05/2023
-- **[experience/asml.html](experience/asml.html)** — ASML / RAT internship · 08/2020–02/2021
-- **[experience/experience.css](experience/experience.css)** — Shared stylesheet
-- **[experience/lang.js](experience/lang.js)** — Language toggle only (no form logic); same `data-nl`/`data-en` system
-
-Each page follows a Situatie → Opdracht → Aanpak → Resultaat structure, ends with a tech stack and a CTA linking back to `../index.html#contact`. Back link points to `../index.html#experience`.
+- **[index.html](index.html)** — Landing, calm and uncluttered on purpose (Apple-like). Order: hero (status line, H1, one sentence, CTA, Robert's name and title) → "Eerder bij" strip → services (`#diensten`, 2×2: AI in je bedrijf (blue), Procesautomatisering, Data & rapportage, Systemen koppelen) → projects (`#projecten`, 2×2 tiles linking to the case pages) → about (`#over`, photo, one paragraph, career list linking to the experience pages) → contact (`#contact`, Formspree form + info@damsdevelopment.nl) → footer.
+- **[projecten/](projecten/)** — One case page per project: `magnetic-rapportage.html`, `ai-uitrol.html`, `koopbudget.html`, `st-ambrosius.html`. Layout: back link → eyebrow → H1 → status chip → visual → facts (`<dl>`) → story blocks → optional steps (Klaar/Gepland) → tools → blue CTA band → previous/next.
+- **[experience/](experience/)** — One page per employer, linked from the career list: `unitedconsumers.html`, `pinkroccade.html`, `baxter.html`, `koma.html`, `alten.html`, `asml.html`. Same layout as the cases (Situatie → Opdracht → Aanpak → Resultaat).
+- **[algemene-voorwaarden.html](algemene-voorwaarden.html)** — Terms, same layout.
+- **[assets/site.css](assets/site.css)** — All styling. CSS custom properties; dark default (`#0b1220`), light via `[data-theme="light"]`. Palette "Nachtblauw": blue `#5b8cff`, mint `#7cf0c5`; fonts Geist + Geist Mono (Google Fonts). Illustrations are inline SVG using `.s-*` classes so they follow the theme.
+- **[assets/script.js](assets/script.js)** — Language toggle (persisted under `localStorage["lang"]`), theme toggle (`localStorage["theme"]`, initial value set by an inline script in `<head>` to avoid a flash), scroll reveal, Formspree form.
 
 ## Conventions
 
-**Bilingual system:** All visible text uses `data-nl` and `data-en` attributes. Form inputs use `data-nl-placeholder` / `data-en-placeholder`. JavaScript reads the active language and sets `textContent`/`placeholder` accordingly. Default language is Dutch (NL).
+**Bilingual system:** Every visible text element has `data-nl` and `data-en`, and the Dutch text is also inside the element (so the page works without JS and for search engines). `applyLanguage()` sets `textContent`, so an element with `data-nl` must not contain other markup: split mixed text into separate elements. Also supported: `data-nl-placeholder`/`data-en-placeholder`, `data-nl-label`/`data-en-label` (aria-label) and `data-nl-alt`/`data-en-alt`.
 
-**Bilingual gotcha:** Any text node that changes between NL/EN must have `data-nl` and `data-en` attributes — including dynamic values like dates ("heden"/"present") and unit suffixes ("u/w" / "h/w"). Plain text will not be translated by `applyLanguage()`.
+**Accessibility (keep):** body and muted text ≥ 4.5:1 in both themes (dark muted `#93a1b8`, light muted `#556079`); text on the blue button is dark (`#0b1220`) in dark mode because white on `#5b8cff` fails; form borders ≥ 3:1; `:focus-visible` outline; skip link; one `<main>`; targets ≥ 44px; `prefers-reduced-motion` turns off reveal and hover motion; headings use `clamp()`; grids drop to one column at 768px.
 
-**Scroll animations:** Elements with `.reveal` start hidden (`opacity: 0`, `translateY`). `.reveal.from-left` shifts from the left instead. An `IntersectionObserver` in `script.js` adds `.visible` once each element enters the viewport (fires once). Hero uses a CSS `@keyframes heroFadeIn` instead (it's above the fold). Stagger is done via inline `style="transition-delay: Xs"`.
+**Scroll animations:** `.reveal` starts hidden and gets `.visible` from an IntersectionObserver (once). The hero uses `@keyframes heroFadeIn`.
 
-**Hover transitions:** Cards (`.service-card`, `.exp-card`, `.cred-card`) and process steps use `transition: property 0.2s` on the base element only — no timing function, nothing on the `:hover` rule. This matches the `.cta-button` pattern and is confirmed to feel snappy. Do not use split transitions, custom easing, or `will-change` — these caused perceived lag.
+**Contact form:** Formspree (`https://formspree.io/f/xojkpdlp`), `fetch` + `preventDefault`, hidden `_subject` "New message from damsdevelopment.nl", honeypot `_gotcha`.
 
-**Results bar charts:** `.result-bar` elements start at `width: 0` and animate to `var(--target-pct)` via `transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1)`. A second IntersectionObserver (threshold 0.3) watches `.results` and adds class `.animated` to all `.result-bar` children when the section enters the viewport. Fires once.
+## Site goal & audience
 
-**Theme toggle:** Reads `prefers-color-scheme` as default; persists to `localStorage` under key `"theme"`. Sets `data-theme` attribute on `<html>`. Icon updates between `light_mode` and `dark_mode` Material Symbols. Both `assets/script.js` and `experience/lang.js` implement identical logic.
+Primary goal: an MKB owner (Brainport/Eindhoven, non-technical) books a call ("Plan een kennismaking"). They care about time saved, fewer errors and getting AI right, not about how things are built. Projects are the proof; the experience pages are the deeper proof for people who want to vet.
 
-**Contact form:** Uses Formspree (`action="https://formspree.io/f/xojkpdlp"`). Submits via `fetch` with `preventDefault` — no page reload. Hidden `_subject` field reads "New message from damsdevelopment.nl".
+## Content rules (decided with Robert — do not undo)
 
-## Key Design Details
-
-- No external libraries — everything hand-written. Mobile breakpoint at `max-width: 768px`. Process steps (`how-i-work`) use a 4-column grid → 2-column at 768px.
-- Favicons stored in `assets/` (favicon.svg, favicon.ico, favicon-96x96.png, apple-touch-icon.png, web-app-manifest-192x192.png, web-app-manifest-512x512.png, site.webmanifest). All pages reference `assets/` using relative paths.
-- **`.bg-alt` sections** use `max-width: 100%; padding: 5rem calc(50vw - 450px + 1.5rem)` to extend edge-to-edge while keeping content at 900px. Reset to `padding: 5rem 1.5rem` at `max-width: 900px`.
-
-## Site Goal & Visitor Journey
-
-**Primary goal:** Convert a potential MKB client into a booked discovery call ("Plan een kennismaking"). Conversion = contact form submission (Formspree).
-
-**Target audience:** MKB (SME) business owners in the Brainport/Eindhoven region. Non-technical. They care about time saved, cost reduced, and errors eliminated — not how things are built.
-
-**Intended visitor journey:**
-1. **Hero** — Immediate clarity: who Robert is, that he's available, and a direct CTA to book a call
-2. **About** — Brief personal intro to establish trust and likability
-3. **Services** — What he offers, framed in business outcomes; ends with inline CTA
-4. **Results** — Animated bar charts showing industry-average outcomes (McKinsey/Forrester). Not fabricated client claims — cited stats only.
-5. **How I Work** — Process in plain customer language — no jargon, just: understand → map → build → measure
-6. **Experience** — Proof of competence via 4 employer cards; skeptical prospects click "Lees meer" to read full detail pages; ends with inline CTA
-7. **Background** — Education and certifications (2 cards, concise — MKB clients don't know what PSM I means)
-8. **Skills** — Tech stack for visitors who want to verify competence (moved late in journey — not a conversion driver)
-9. **Contact** — Form to book the call; this is the conversion point
-
-**The three services:**
-| Service | NL | Tools |
-|---|---|---|
-| Process automation | Procesautomatisering | N8N, Power Automate, Make |
-| Data & dashboards | Data & dashboards | Power BI, Azure, PostgreSQL |
-| Connecting systems | Systemen verbinden | REST API, N8N, .NET |
-
-**Role of experience pages:** Proof-of-competence layer for prospects who need to vet before committing. Each page uses Situatie → Opdracht → Aanpak → Resultaat and ends with a CTA back to the contact form.
-
-## Content & Branding Decisions
-
-The site targets **MKB (SME) clients in the Brainport region** looking for AI automation, data dashboards, and system integration. Key tone decisions:
-- Lead with **business outcomes** (time saved, cost reduced), not technical processes
-- "How I Work" section uses customer-facing language only — no mention of architecture, Agile, or engineering methods
-- CTA is "Plan een kennismaking / Book a call" (not generic "Contact")
-- Skills section split: "AI & Automatisering" (blue-tinted chips) and "Software Engineering" (standard chips)
-- Service cards show tool sub-tags (N8N / Power Automate / Make etc.) for specificity; Google Material Symbols icons (`autorenew`, `bar_chart`, `device_hub`)
-- Availability badge (green pulsing dot) in hero signals openness to new work
-- No micro-stats bar (explicitly rejected — doesn't fit the conversion-focused tone)
-- No pricing/day-rate signals — MKB clients think in project costs, day rates create sticker shock without context
-- Statistics must cite a named source (McKinsey, Forrester, etc.) — no fabricated client results
-- Inline CTAs at the bottom of services and experience sections (`.section-cta` class) — standalone CTA strips between sections were rejected as feeling out of place
+- Copy sounds like a person, not like AI. Short sentences, no hype, no buzzwords.
+- **Magnetic Innovations:** may be named, but no detail beyond what the case pages say. Never revenue, prices, quotes, targets, customer or staff names, portal URLs or other internal figures. Two separate projects: reporting and the AI rollout.
+- **No shouting numbers.** No euro amounts or invented results anywhere. Statistics only with a named source.
+- No FAQ. No pricing or day rates. No mention of Robert's working hours or week split. No "accountmanager" lines. No "cum laude".
+- St. Ambrosius: Robert is a beekeeper and a member; he rebuilt their site as a member, not as a client job.
+- koopbudget.nl: lead with the student-debt → maximum mortgage angle; it grew into more calculators afterwards. Don't mention tests.
+- Hero subtitle under the name is "Software developer & AI expert".
 
 ## SEO surface
 
-Each page (`index.html` + the four experience pages) carries a full meta block: `<title>`, `<meta name="description">`, `<link rel="canonical">`, `<meta name="theme-color">`, robots, author, full Open Graph set (og:type, og:site_name, og:title, og:description, og:url, og:image, og:image:width/height/alt, og:locale), Twitter Card (summary_large_image), and JSON-LD structured data. Landing uses `Organization` schema; each experience page uses `BreadcrumbList` (Home → Track record → company name).
+Every page has title, description, canonical, theme-color, robots, author, Open Graph, Twitter Card and JSON-LD (`ProfessionalService` on the landing, `BreadcrumbList` elsewhere). `robots.txt` and `sitemap.xml` reference `https://damsdevelopment.nl/`; update `<lastmod>` when a page changes meaningfully. [og-image-template.html](og-image-template.html) is the template for `assets/og-image.png` (not deployed); it still shows the old look and should be regenerated in the new style.
 
-`robots.txt` and `sitemap.xml` live at the repo root and reference the production domain `https://damsdevelopment.nl/`. Update sitemap `<lastmod>` dates whenever a page's content changes meaningfully.
+**Why no `hreflang`:** both languages live at the same URL with a JS toggle.
 
-**OG image:** [og-image-template.html](og-image-template.html) at the repo root is a 1200×630 HTML template you screenshot to `assets/og-image.png` (workflow documented in the file's HTML comment — Chrome DevTools "Capture full size screenshot", or `npx puppeteer-screenshot`). The template is not deployed; only the resulting PNG is. Regenerate when the wordmark, hero tagline, or studio label changes. Until `assets/og-image.png` exists, social previews on LinkedIn/Slack/WhatsApp will fall back to no image — everything else still works.
+## Pending / nice-to-have
 
-**Why no `hreflang`:** the site is bilingual (NL/EN) but both versions live at the same URL with a JS toggle. `hreflang` requires distinct URLs per language and would be misapplied here.
-
-## Pending / Nice-to-have
-
-- **Generate `assets/og-image.png`** from `og-image-template.html` (one-time, then social previews work everywhere)
-- Footer redesign with KvK + BTW number + small wordmark visual
-- Consider adding stock imagery to service cards as CSS `background-image` with dark overlay
-- Scroll-spy on nav (highlight active section as user scrolls) — not yet implemented
-- Testimonials section — space reserved for future social proof
+- Regenerate `assets/og-image.png` in the new style.
+- Testimonial from Magnetic Innovations (Robert is asking).
+- More detail on the UnitedConsumers page once Robert has settled in.
