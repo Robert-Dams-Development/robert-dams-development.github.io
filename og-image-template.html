@@ -1,143 +1,46 @@
 <!DOCTYPE html>
+<!--
+  OG image template, 1200×630. Not deployed as a page; only the PNG is used.
+  Regenerate assets/og-image.png after changing this file, e.g. with Playwright:
+    page.setViewportSize({ width: 1200, height: 630 }); page.goto('http://localhost:…/og-image-template.html');
+    page.screenshot({ path: 'assets/og-image.png' })
+  (deviceScaleFactor 1, serve the folder over http so the fonts load, wait for document.fonts.ready).
+-->
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<title>Dams Development — OG image template (1200×630)</title>
+<title>Dams Development · OG image template (1200×630)</title>
 <style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url(assets/fonts/bricolage.woff2) format("woff2"); font-weight: 400 800; }
+  @font-face { font-family: "Mynerve"; src: url(assets/fonts/mynerve.woff2) format("woff2"); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    width: 1200px;
-    height: 630px;
-    background: #0d1520;
-    color: #f0f0f0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    overflow: hidden;
-  }
-
-  .og-card {
-    width: 1200px;
-    height: 630px;
-    position: relative;
-    padding: 90px 100px;
-    background: #0d1520;
-    background-image: radial-gradient(circle, rgba(79, 142, 247, 0.12) 1px, transparent 1px);
-    background-size: 32px 32px;
-    overflow: hidden;
-  }
-
-  .og-card::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 900px;
-    height: 600px;
-    background: radial-gradient(ellipse, rgba(79, 142, 247, 0.1) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .og-content {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .og-wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    font-size: 76px;
-    line-height: 1;
-    letter-spacing: -0.025em;
-    font-weight: 600;
-  }
-
-  .og-mark {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    position: relative;
-    flex-shrink: 0;
-  }
-  .og-mark::before, .og-mark::after {
-    content: '';
-    position: absolute;
-    top: 15%;
-    bottom: 15%;
-    width: 0.18em;
-    background: #4f8ef7;
-    border-radius: 0.04em;
-  }
-  .og-mark::before { left: 22%; transform: skewX(20deg); }
-  .og-mark::after  { left: 50%; transform: skewX(20deg); opacity: 0.55; }
-
-  .og-name strong { font-weight: 800; }
-
-  .og-tagline {
-    font-size: 60px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    max-width: 900px;
-  }
-  .og-tagline .light { font-weight: 400; color: #c8d0e0; }
-
-  .og-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 12px 26px;
-    background: rgba(79, 142, 247, 0.12);
-    border: 1px solid rgba(79, 142, 247, 0.35);
-    border-radius: 100px;
-    font-size: 22px;
-    color: #4f8ef7;
-    letter-spacing: 0.04em;
-    align-self: flex-start;
-  }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #fbfbf8; }
+  .card { position: relative; width: 1200px; height: 630px; padding: 64px 80px; display: grid; grid-template-columns: 1fr 330px; gap: 64px; align-items: center; font-family: "Bricolage Grotesque", sans-serif; color: #17191c; }
+  .brand { font-size: 28px; font-weight: 750; letter-spacing: -0.01em; }
+  h1 { margin-top: 34px; font-size: 76px; line-height: 1.02; font-weight: 750; letter-spacing: -0.035em; }
+  .ul { position: relative; white-space: nowrap; }
+  .ul svg { position: absolute; left: -2%; bottom: -14px; width: 104%; height: 20px; overflow: visible; }
+  .ul path { fill: none; stroke: #bf2d17; stroke-width: 4; stroke-linecap: round; }
+  .url { margin-top: 38px; font-size: 26px; font-weight: 650; color: #50565c; }
+  .photo { position: relative; transform: rotate(2.2deg); }
+  .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; display: block; }
+  .photo svg { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); overflow: visible; }
+  .photo svg path { fill: none; stroke: #17191c; stroke-width: 2.6; stroke-linecap: round; }
+  .note { position: absolute; right: 70px; bottom: 34px; font-family: "Mynerve", cursive; font-size: 30px; color: #bf2d17; transform: rotate(-2deg); }
 </style>
 </head>
 <body>
-<!--
-  OG IMAGE TEMPLATE — generates assets/og-image.png at 1200×630.
-
-  Why this file exists: HTML renders typography more reliably than SVG-to-PNG
-  conversion. Open this in a browser, capture a full-size screenshot, save
-  the PNG into assets/og-image.png. Meta tags in index.html and the
-  experience pages reference that PNG path.
-
-  WORKFLOW (Chrome / Edge):
-    1. Open this file in the browser (drag & drop, or file://...).
-    2. DevTools (F12 or Cmd/Ctrl+Shift+I).
-    3. Command Menu (Cmd/Ctrl+Shift+P).
-    4. Type "Capture full size screenshot" → Enter.
-    5. Save the resulting PNG as assets/og-image.png.
-
-  ALTERNATIVE (CLI, headless Chrome via Puppeteer):
-    npx puppeteer-screenshot og-image-template.html --width 1200 --height 630 --out assets/og-image.png
-
-  When to regenerate: anytime the wordmark, tagline, or studio label changes.
-  This template is not deployed — it sits at the repo root for tooling only.
--->
-
-<div class="og-card">
-  <div class="og-content">
-    <span class="og-wordmark">
-      <span class="og-mark"></span>
-      <span class="og-name"><strong>Dams</strong> Development</span>
-    </span>
-
-    <p class="og-tagline">
-      Werkende automatisering.<br>
-      <span class="light">In weken, niet maanden.</span>
-    </p>
-
-    <span class="og-pill">Automatiseringsstudio · Brainport-regio</span>
+  <div class="card">
+    <div>
+      <div class="brand">Dams Development</div>
+      <h1>Wat je elke week overtypt, kan ook <span class="ul">vanzelf.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 8Q50 2 100 6T197 5M20 12Q90 7 180 10"/></svg></span></h1>
+      <p class="url">Software en AI voor het MKB · damsdevelopment.nl</p>
+    </div>
+    <div class="photo">
+      <img src="assets/robert.jpg" alt="">
+      <svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M1 2L99 1M98 0L99 124M100 123L1 124M2 125L1 1"/></svg>
+    </div>
+    <p class="note">Robert Dams · Veldhoven</p>
   </div>
-</div>
 </body>
 </html>
