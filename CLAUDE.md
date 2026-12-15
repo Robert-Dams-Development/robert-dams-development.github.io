@@ -53,12 +53,11 @@ Primary goal: an MKB owner (Brainport/Eindhoven, non-technical) books a call ("P
 
 ## SEO surface
 
-Every page has title, description, canonical, theme-color, robots, author, Open Graph, Twitter Card and JSON-LD (`ProfessionalService` on the landing, `BreadcrumbList` elsewhere). `robots.txt` and `sitemap.xml` reference `https://damsdevelopment.nl/`; update `<lastmod>` when a page changes meaningfully. [og-image-template.html](og-image-template.html) is the template for `assets/og-image.png` (not deployed); it still shows the old look and should be regenerated in the new style.
+Every page has title, description, canonical, theme-color, robots, author, Open Graph, Twitter Card and JSON-LD (`ProfessionalService` on the landing, `BreadcrumbList` elsewhere). `robots.txt` and `sitemap.xml` reference `https://damsdevelopment.nl/`; update `<lastmod>` when a page changes meaningfully. [og-image-template.html](og-image-template.html) is the template for `assets/og-image.png` (not deployed); regenerate the PNG whenever the template changes.
 
 **Why no `hreflang`:** both languages live at the same URL with a JS toggle.
 
 ## Pending / nice-to-have
 
-- Regenerate `assets/og-image.png` in the new style.
 - Testimonial from Magnetic Innovations (Robert is asking).
 - More detail on the UnitedConsumers page once Robert has settled in.
