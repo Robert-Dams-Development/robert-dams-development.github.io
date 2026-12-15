@@ -1,54 +1,46 @@
 <!DOCTYPE html>
 <!--
-  OG image template, 1200×630. Not deployed; only the PNG is.
+  OG image template, 1200×630. Not deployed as a page; only the PNG is used.
   Regenerate assets/og-image.png after changing this file, e.g. with Playwright:
-    page.setViewportSize({ width: 1200, height: 630 }); page.goto('file://…/og-image-template.html');
+    page.setViewportSize({ width: 1200, height: 630 }); page.goto('http://localhost:…/og-image-template.html');
     page.screenshot({ path: 'assets/og-image.png' })
-  (deviceScaleFactor 1, wait for the fonts to load).
+  (deviceScaleFactor 1, serve the folder over http so the fonts load, wait for document.fonts.ready).
 -->
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
 <title>Dams Development · OG image template (1200×630)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400&amp;display=block">
 <style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url(assets/fonts/bricolage.woff2) format("woff2"); font-weight: 400 800; }
+  @font-face { font-family: "Mynerve"; src: url(assets/fonts/mynerve.woff2) format("woff2"); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; background: #0b1220; }
-  .card {
-    position: relative; width: 1200px; height: 630px; padding: 72px 88px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    font-family: "Geist", system-ui, sans-serif; color: #e8edf5;
-  }
-  .card::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(#1c2740 1.2px, transparent 1.4px);
-    background-size: 28px 28px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 30% 50%, transparent 35%, #000 90%);
-            mask-image: radial-gradient(ellipse 75% 70% at 30% 50%, transparent 35%, #000 90%);
-  }
-  .card > * { position: relative; }
-  .brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
-  .mark { width: 16px; height: 16px; border-radius: 5px; background: #7cf0c5; }
-  h1 { font-size: 92px; line-height: 0.98; font-weight: 600; letter-spacing: -0.05em; max-width: 900px; }
-  .bottom { display: flex; align-items: center; justify-content: space-between; }
-  .person { display: flex; align-items: center; gap: 18px; }
-  .person img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
-  .person strong { display: block; font-size: 26px; font-weight: 600; }
-  .person span { font-size: 21px; color: #93a1b8; }
-  .url { font-family: "Geist Mono", monospace; font-size: 22px; color: #0b1220; background: #5b8cff; padding: 14px 24px; border-radius: 999px; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #fbfbf8; }
+  .card { position: relative; width: 1200px; height: 630px; padding: 64px 80px; display: grid; grid-template-columns: 1fr 330px; gap: 64px; align-items: center; font-family: "Bricolage Grotesque", sans-serif; color: #17191c; }
+  .brand { font-size: 28px; font-weight: 750; letter-spacing: -0.01em; }
+  h1 { margin-top: 34px; font-size: 76px; line-height: 1.02; font-weight: 750; letter-spacing: -0.035em; }
+  .ul { position: relative; white-space: nowrap; }
+  .ul svg { position: absolute; left: -2%; bottom: -14px; width: 104%; height: 20px; overflow: visible; }
+  .ul path { fill: none; stroke: #bf2d17; stroke-width: 4; stroke-linecap: round; }
+  .url { margin-top: 38px; font-size: 26px; font-weight: 650; color: #50565c; }
+  .photo { position: relative; transform: rotate(2.2deg); }
+  .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; display: block; }
+  .photo svg { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); overflow: visible; }
+  .photo svg path { fill: none; stroke: #17191c; stroke-width: 2.6; stroke-linecap: round; }
+  .note { position: absolute; right: 70px; bottom: 34px; font-family: "Mynerve", cursive; font-size: 30px; color: #bf2d17; transform: rotate(-2deg); }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="brand"><span class="mark"></span>Dams Development</div>
-    <h1>Automatisering en AI voor het MKB.</h1>
-    <div class="bottom">
-      <div class="person">
-        <img src="assets/robert.jpg" alt="">
-        <div><strong>Robert Dams</strong><span>Software developer &amp; AI expert</span></div>
-      </div>
-      <span class="url">damsdevelopment.nl</span>
+    <div>
+      <div class="brand">Dams Development</div>
+      <h1>Wat je elke week overtypt, kan ook <span class="ul">vanzelf.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 8Q50 2 100 6T197 5M20 12Q90 7 180 10"/></svg></span></h1>
+      <p class="url">Software en AI voor het MKB · damsdevelopment.nl</p>
     </div>
+    <div class="photo">
+      <img src="assets/robert.jpg" alt="">
+      <svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M1 2L99 1M98 0L99 124M100 123L1 124M2 125L1 1"/></svg>
+    </div>
+    <p class="note">Robert Dams · Veldhoven</p>
   </div>
 </body>
 </html>

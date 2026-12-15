@@ -18,22 +18,22 @@ No build tools or package managers. Preview locally by opening `index.html` in a
 
 ## Architecture
 
-Plain HTML/CSS/JS, no libraries. Every page shares the same nav (brand, section links, NL/EN button, theme button, "Plan een kennismaking"), the same footer and the same two assets.
+Plain HTML/CSS/JS, no libraries. The design is "het werkschrift": a light notebook look with hand-drawn ink sketches. Every page shares the same nav (brand, section links, NL/EN button, "Plan een kennismaking"), the same footer and the same two assets. There is no dark theme.
 
-- **[index.html](index.html)** — Landing, calm and uncluttered on purpose (Apple-like). Order: hero (status line, H1, one sentence, CTA, Robert's name and title) → "Eerder bij" strip → services (`#diensten`, 2×2: AI in je bedrijf (blue), Procesautomatisering, Data & rapportage, Systemen koppelen) → projects (`#projecten`, 2×2 tiles linking to the case pages) → about (`#over`, photo, one paragraph, career list linking to the experience pages) → contact (`#contact`, Formspree form + info@damsdevelopment.nl) → footer.
-- **[projecten/](projecten/)** — One case page per project: `magnetic-rapportage.html`, `ai-uitrol.html`, `koopbudget.html`, `st-ambrosius.html`. Layout: back link → eyebrow → H1 → status chip → visual → facts (`<dl>`) → story blocks → optional steps (Klaar/Gepland) → tools → blue CTA band → previous/next.
-- **[experience/](experience/)** — One page per employer, linked from the career list: `unitedconsumers.html`, `pinkroccade.html`, `baxter.html`, `koma.html`, `alten.html`, `asml.html`. Same layout as the cases (Situatie → Opdracht → Aanpak → Resultaat).
-- **[algemene-voorwaarden.html](algemene-voorwaarden.html)** — Terms, same layout.
-- **[assets/site.css](assets/site.css)** — All styling. CSS custom properties; dark default (`#0b1220`), light via `[data-theme="light"]`. Palette "Nachtblauw": blue `#5b8cff`, mint `#7cf0c5`; fonts Geist + Geist Mono (Google Fonts). Illustrations are inline SVG using `.s-*` classes so they follow the theme.
-- **[assets/script.js](assets/script.js)** — Language toggle (persisted under `localStorage["lang"]`), theme toggle (`localStorage["theme"]`, initial value set by an inline script in `<head>` to avoid a flash), scroll reveal, Formspree form.
+- **[index.html](index.html)** — Landing. Order: hero (H1 "Wat je elke week overtypt, kan ook vanzelf.", lead, CTA, tilted photo with Robert's name, title and the handwritten note "Dit ben ik. Uit Veldhoven." plus a drawn bee) → strip with former employers and live thumbnails of koopbudget.nl and bijenberkt.nl → services (`#diensten`) → projects (`#projecten`, four ink sketches with text; the reporting project holds the "Probeer het zelf" order check on sample data) → about (`#over`, short text and career list linking to the experience pages) → contact (`#contact`, Formspree form + info@damsdevelopment.nl) → footer.
+- **[projecten/](projecten/)** — One case page per project: `magnetic-rapportage.html`, `ai-uitrol.html`, `koopbudget.html`, `st-ambrosius.html`. Layout: back link → eyebrow → H1 → handwritten status note → sketch on a sheet (plus a real screenshot where there is one) next to the facts (`<dl>`) → story blocks → optional steps (Klaar/Gepland) → tools → CTA band → previous/next.
+- **[experience/](experience/)** — One page per employer, linked from the career list: `unitedconsumers.html`, `pinkroccade.html`, `baxter.html`, `koma.html`, `alten.html`, `asml.html`. Same layout without the sketch.
+- **[algemene-voorwaarden.html](algemene-voorwaarden.html)** — Terms, same chrome.
+- **[assets/site.css](assets/site.css)** — All styling. Paper `#fbfbf8`, band `#f0f0ea`, ink `#17191c`, soft text `#50565c`, red `#bf2d17` (hover `#9c2210`). Fonts are self-hosted in `assets/fonts/`: Bricolage Grotesque (text) and Mynerve (handwriting, only for short notes). Sketches are inline SVG paths (`.ink`, `.red`, `.lbl` text) inside `<g class="strokes" filter="url(#wobble)">`; each page carries the `#wobble` filter right after `<body>`.
+- **[assets/script.js](assets/script.js)** — Language toggle (persisted under `localStorage["lang"]`), sketches that draw themselves when scrolled into view (on case pages the top sketch draws on load), the hero note that writes itself followed by the bee's flight, the order check, and the Formspree form.
 
 ## Conventions
 
-**Bilingual system:** Every visible text element has `data-nl` and `data-en`, and the Dutch text is also inside the element (so the page works without JS and for search engines). `applyLanguage()` sets `textContent`, so an element with `data-nl` must not contain other markup: split mixed text into separate elements. Also supported: `data-nl-placeholder`/`data-en-placeholder`, `data-nl-label`/`data-en-label` (aria-label) and `data-nl-alt`/`data-en-alt`.
+**Bilingual system:** Every visible text element has `data-nl` and `data-en`, and the Dutch text is also inside the element (so the page works without JS and for search engines). The language toggle sets `textContent`, so an element with `data-nl` must not contain other markup: split mixed text into separate elements. Also supported: `data-nl-placeholder`/`data-en-placeholder`, `data-nl-label`/`data-en-label` (aria-label) and `data-nl-alt`/`data-en-alt`. SVG `<text>` labels in sketches use the same attributes.
 
-**Accessibility (keep):** body and muted text ≥ 4.5:1 in both themes (dark muted `#93a1b8`, light muted `#556079`); text on the blue button is dark (`#0b1220`) in dark mode because white on `#5b8cff` fails; form borders ≥ 3:1; `:focus-visible` outline; skip link; one `<main>`; targets ≥ 44px; `prefers-reduced-motion` turns off reveal and hover motion; headings use `clamp()`; grids drop to one column at 768px.
+**Accessibility (keep):** body and soft text ≥ 4.5:1 (red on the band is the tightest pair, about 5.1:1); `:focus-visible` outline; skip link; one `<main>`; targets ≥ 44px; `prefers-reduced-motion` shows every sketch, the note and the bee finished, with no animation; headings use `clamp()`; layouts drop to one column at 768px; nothing may stick out past the screen down to 320px wide.
 
-**Scroll animations:** `.reveal` starts hidden and gets `.visible` from an IntersectionObserver (once). The hero uses `@keyframes heroFadeIn`.
+**Animations:** everything is visible by default and only animated when JS runs (`html.js` is set by an inline script in `<head>`). The hero note and the bee are hidden until the script starts them; a 6-second fallback shows them anyway.
 
 **Contact form:** Formspree (`https://formspree.io/f/xojkpdlp`), `fetch` + `preventDefault`, hidden `_subject` "New message from damsdevelopment.nl", honeypot `_gotcha`.
 
@@ -50,6 +50,7 @@ Primary goal: an MKB owner (Brainport/Eindhoven, non-technical) books a call ("P
 - St. Ambrosius: Robert is a beekeeper and a member; he rebuilt their site as a member, not as a client job.
 - koopbudget.nl: lead with the student-debt → maximum mortgage angle; it grew into more calculators afterwards. Don't mention tests.
 - Hero subtitle under the name is "Software developer & AI expert".
+- Personal touch stays small: Veldhoven and the bee in the hero note. No list of hobbies, no "Vrijdagmiddag" block.
 
 ## SEO surface
 
