@@ -80,7 +80,8 @@ h1{font-size:clamp(2.15rem,5.2vw,4.1rem);line-height:1.03;letter-spacing:-.035em
 @keyframes flap{to{transform:scaleY(.35)}}
 @keyframes flutter{0%,6%,100%{transform:none}1.5%,4.5%{transform:scaleY(.4)}3%{transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-.js .note .write:not(.ready),.js .bee:not(.ready){visibility:hidden}
+.js .note .write:not(.ready),.js .bee:not(.ready){visibility:hidden;animation:show-late 0s 6s forwards}
+@keyframes show-late{to{visibility:visible}}
 
 .hero{overflow-x:clip}
 .hob .ink{stroke-width:3.3}
@@ -403,3 +404,8 @@ h2{font-size:clamp(1.85rem,3.6vw,2.9rem);line-height:1.06;letter-spacing:-.03em;
   .pager a.next{text-align:left;justify-items:start}
   .status-note{font-size:1.3rem}
 }
+
+/* ---------- headings below the big H1: Newsreader ---------- */
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--serif:"Newsreader",Georgia,"Times New Roman",serif}
+h2:not(.eyebrow),h3:not(.eyebrow){font-family:var(--serif);font-weight:600;letter-spacing:-.015em;font-optical-sizing:auto}
