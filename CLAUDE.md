@@ -24,7 +24,7 @@ Plain HTML/CSS/JS, no libraries. The design is "het werkschrift": a light notebo
 - **[projecten/](projecten/)** — One case page per project: `magnetic-rapportage.html`, `ai-uitrol.html`, `koopbudget.html`, `st-ambrosius.html`. Layout: back link → eyebrow → H1 → handwritten status note → sketch on a sheet (plus a real screenshot where there is one) next to the facts (`<dl>`) → story blocks → optional steps (Klaar/Gepland) → tools → CTA band → previous/next.
 - **[experience/](experience/)** — One page per employer, linked from the career list: `unitedconsumers.html`, `pinkroccade.html`, `baxter.html`, `koma.html`, `alten.html`, `asml.html`. Same layout without the sketch.
 - **[algemene-voorwaarden.html](algemene-voorwaarden.html)** — Terms, same chrome.
-- **[assets/site.css](assets/site.css)** — All styling. Paper `#fbfbf8`, band `#f0f0ea`, ink `#17191c`, soft text `#50565c`, red `#bf2d17` (hover `#9c2210`). Fonts are self-hosted in `assets/fonts/`: Bricolage Grotesque (text) and Mynerve (handwriting, only for short notes). Sketches are inline SVG paths (`.ink`, `.red`, `.lbl` text) inside `<g class="strokes" filter="url(#wobble)">`; each page carries the `#wobble` filter right after `<body>`.
+- **[assets/site.css](assets/site.css)** — All styling. Paper `#fbfbf8`, band `#f0f0ea`, ink `#17191c`, soft text `#50565c`, red `#bf2d17` (hover `#9c2210`). Fonts are self-hosted in `assets/fonts/`: Bricolage Grotesque (body text, the brand and every H1), Newsreader (all other headings, `h2`/`h3` that are not `.eyebrow`) and Mynerve (handwriting, only for short notes). Sketches are inline SVG paths (`.ink`, `.red`, `.lbl` text) inside `<g class="strokes" filter="url(#wobble)">`; each page carries the `#wobble` filter right after `<body>`.
 - **[assets/script.js](assets/script.js)** — Language toggle (persisted under `localStorage["lang"]`), sketches that draw themselves when scrolled into view (on case pages the top sketch draws on load), the hero note that writes itself followed by the bee's flight, the order check, and the Formspree form.
 
 ## Conventions
@@ -33,7 +33,7 @@ Plain HTML/CSS/JS, no libraries. The design is "het werkschrift": a light notebo
 
 **Accessibility (keep):** body and soft text ≥ 4.5:1 (red on the band is the tightest pair, about 5.1:1); `:focus-visible` outline; skip link; one `<main>`; targets ≥ 44px; `prefers-reduced-motion` shows every sketch, the note and the bee finished, with no animation; headings use `clamp()`; layouts drop to one column at 768px; nothing may stick out past the screen down to 320px wide.
 
-**Animations:** everything is visible by default and only animated when JS runs (`html.js` is set by an inline script in `<head>`). The hero note and the bee are hidden until the script starts them; a 6-second fallback shows them anyway.
+**Animations:** everything is visible by default and only animated when JS runs (`html.js` is set by an inline script in `<head>`). Pages link `site.css` and `script.js` with `?v=` plus a hash of the file, so browsers never mix a new page with an old cached script: update the version whenever either file changes. The hero note and the bee are hidden until the script starts them; a 6-second fallback shows them anyway.
 
 **Contact form:** Formspree (`https://formspree.io/f/xojkpdlp`), `fetch` + `preventDefault`, hidden `_subject` "New message from damsdevelopment.nl", honeypot `_gotcha`.
 

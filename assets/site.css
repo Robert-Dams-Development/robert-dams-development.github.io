@@ -404,3 +404,8 @@ h2{font-size:clamp(1.85rem,3.6vw,2.9rem);line-height:1.06;letter-spacing:-.03em;
   .pager a.next{text-align:left;justify-items:start}
   .status-note{font-size:1.3rem}
 }
+
+/* ---------- headings below the big H1: Newsreader ---------- */
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--serif:"Newsreader",Georgia,"Times New Roman",serif}
+h2:not(.eyebrow),h3:not(.eyebrow){font-family:var(--serif);font-weight:600;letter-spacing:-.015em;font-optical-sizing:auto}
